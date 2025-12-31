@@ -21,6 +21,7 @@ This system enables democratic voting with the following guarantees:
 - Complete verification of all cryptographic properties
 - Deterministic vote counting with verification hashes
 - One vote per public key enforcement
+- **NEW:** Interactive Terminal UI with real-time monitoring
 
 ## Installation
 
@@ -62,6 +63,28 @@ source venv/bin/activate
 ```
 
 ## Usage
+
+### Quick Start: Interactive TUI
+
+For the easiest experience, use the interactive Terminal UI:
+
+```bash
+python -m referendum interactive \
+    --referendum-id "2024-proposal-001" \
+    --bucket my-referendum-votes
+```
+
+This launches a modern split-screen interface with:
+- Real-time admin dashboard (auto-refreshes every 5 seconds)
+- Interactive voting form
+- Event log for system messages
+- Mouse and keyboard support
+
+See [TUI_GUIDE.md](TUI_GUIDE.md) for complete TUI documentation.
+
+### Traditional CLI Usage
+
+For automation or scripting, use the traditional CLI commands:
 
 ### 1. Generate a Keypair
 

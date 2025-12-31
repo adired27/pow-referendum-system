@@ -31,12 +31,27 @@ This guide will help you get started with the Proof-of-Work Referendum System in
 
 **Note:** Always activate the virtual environment (`source venv/bin/activate`) before using the referendum CLI.
 
-## Running a Test Vote
+## Option A: Interactive Terminal UI (Recommended for Beginners)
 
-**Remember:** Make sure your virtual environment is activated before running these commands:
+The easiest way to get started is with the interactive TUI:
+
 ```bash
-source venv/bin/activate
+# Launch the interactive interface
+python -m referendum interactive \
+    --referendum-id "test-001" \
+    --bucket my-test-referendum
 ```
+
+This opens a modern split-screen terminal interface with:
+- **Left panel**: Real-time admin dashboard with live vote counts
+- **Right panel**: Interactive voting form
+- **Bottom panel**: Event log showing all activities
+
+Simply fill in the form and click "Submit Vote"! See [TUI_GUIDE.md](TUI_GUIDE.md) for details.
+
+## Option B: Traditional CLI Commands
+
+If you prefer command-line interface or need automation:
 
 ### Step 1: Create a test bucket
 ```bash

@@ -306,5 +306,47 @@ def create_bucket(bucket: str, region: str):
         sys.exit(1)
 
 
+@cli.command()
+@click.option('--referendum-id', required=True, help='Referendum identifier to monitor')
+@click.option('--bucket', required=True, help='S3 bucket name')
+@click.option('--region', default=None, help='AWS region')
+@click.option('--key-dir', type=click.Path(), default='.referendum/keys',
+              help='Directory containing your keypair')
+def interactive(referendum_id: str, bucket: str, region: str, key_dir: str):
+    """
+    Launch interactive Terminal UI.
+
+    This command opens a modern terminal interface with:
+    - Left panel: Real-time admin dashboard showing live results
+    - Right panel: Interactive voting interface
+    - Bottom panel: Event log showing system messages
+
+    The dashboard auto-refreshes every 5 seconds to show the latest results.
+    You can vote directly from the UI without switching terminals.
+
+    Keyboard shortcuts:
+    - Q or Ctrl+C: Quit
+    - R: Manual refresh
+    """
+    try:
+        from referendum.tui import run_tui
+
+        click.echo(f"Launching interactive TUI for referendum '{referendum_id}'...")
+        click.echo("Press Q or Ctrl+C to exit.\n")
+
+        run_tui(referendum_id, bucket, region, key_dir)
+
+    except ImportError:
+        click.echo(
+            "Error: Textual library not installed.\n"
+            "Install with: pip install textual rich",
+            err=True
+        )
+        sys.exit(1)
+    except Exception as e:
+        click.echo(f"Error launching TUI: {e}", err=True)
+        sys.exit(1)
+
+
 if __name__ == '__main__':
     cli()
