@@ -15,6 +15,8 @@ setup(
         'cryptography>=41.0.0',
         'boto3>=1.28.0',
         'click>=8.1.0',
+        'textual>=0.47.0',
+        'rich>=13.7.0',
     ],
     entry_points={
         'console_scripts': [

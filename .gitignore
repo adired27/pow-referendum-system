@@ -4,27 +4,15 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
+dist/
+build/
 *.egg
 
-# Virtual environments
+# Virtual Environment
 venv/
-ENV/
 env/
-.venv/
+ENV/
 
 # IDE
 .vscode/
@@ -33,15 +21,25 @@ env/
 *.swo
 *~
 
-# Referendum system
-.referendum/
-*.pem
-vote.json
-results.json
-
-# AWS
-.aws/
-
-# OS
+# macOS
 .DS_Store
-Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Project specific
+.referendum/
+*.json
+vote_*.json
+results_*.json
+
+# Environment variables
+.env
+.env.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log

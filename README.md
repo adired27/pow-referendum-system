@@ -1,10 +1,20 @@
 # Proof-of-Work Referendum System
 
-A production-quality CLI-based referendum system that uses proof-of-work (PoW) and cryptographic signatures to create a publicly verifiable voting system without trusting a centralized backend.
+A CLI-based referendum/voting system that uses proof-of-work and cryptographic signatures to create a publicly verifiable voting system. I built this to explore how blockchain-like consensus mechanisms could work without requiring an actual blockchain.
 
-## Overview
+## Why I Built This
 
-This system enables democratic voting with the following guarantees:
+I wanted to understand how systems like Bitcoin prevent spam without a central authority. This project implements those concepts in a voting context - using proof-of-work to make vote spam expensive and cryptographic signatures to prevent forgery. The system stores votes in S3 (as untrusted storage), and anyone can download and verify the results independently.
+
+Learned a lot about:
+- Ed25519 digital signatures
+- SHA256-based proof-of-work algorithms
+- Deterministic result computation
+- Building interactive terminal UIs with Python
+
+## How It Works
+
+This system enables voting with the following properties:
 
 - **Public Verifiability**: Anyone can download the vote ledger and verify the results independently
 - **Spam Prevention**: Proof-of-work makes bulk vote spam computationally expensive
@@ -21,7 +31,7 @@ This system enables democratic voting with the following guarantees:
 - Complete verification of all cryptographic properties
 - Deterministic vote counting with verification hashes
 - One vote per public key enforcement
-- **NEW:** Interactive Terminal UI with real-time monitoring
+- Interactive Terminal UI with real-time monitoring (built with Textual)
 
 ## Installation
 
@@ -74,13 +84,11 @@ python -m referendum interactive \
     --bucket my-referendum-votes
 ```
 
-This launches a modern split-screen interface with:
+This launches a split-screen interface with:
 - Real-time admin dashboard (auto-refreshes every 5 seconds)
 - Interactive voting form
-- Event log for system messages
-- Mouse and keyboard support
-
-See [TUI_GUIDE.md](TUI_GUIDE.md) for complete TUI documentation.
+- Event log showing system messages
+- Mouse and keyboard navigation
 
 ### Traditional CLI Usage
 
@@ -290,16 +298,7 @@ Lambda is not required - votes can be uploaded directly to S3.
 
 ## Testing
 
-### Manual Testing
-
-1. Generate multiple keypairs in different directories
-2. Cast votes with different choices
-3. Verify the ledger shows all votes
-4. Count votes and check the result
-
-### Verification Test
-
-Cast a vote and then verify it independently:
+The system is currently tested manually. Here's a simple test to verify it works:
 
 ```bash
 # Cast vote
@@ -316,10 +315,16 @@ python -m referendum verify-ledger \
     --bucket test-bucket
 ```
 
+## Known Issues & Future Improvements
+
+Things I'd like to add:
+- **Unit tests** - Currently only manually tested, need proper test coverage
+- **Better difficulty calibration** - Auto-adjust based on recent submission times
+- **Vote privacy** - All votes are currently public; explore zero-knowledge proofs
+- **Multi-referendum support in TUI** - Currently have to restart for different referendums
+- **Result caching** - Counting large numbers of votes can be slow
+- **Better error messages** - Some AWS/crypto errors could be more user-friendly
+
 ## License
 
-This is a demonstration implementation of a proof-of-work voting system.
-
-## Contributing
-
-This is a production-quality reference implementation demonstrating cryptographic voting principles.
+MIT License - feel free to use this code for learning or building your own systems.
